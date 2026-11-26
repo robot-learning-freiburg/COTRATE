@@ -1,0 +1,25 @@
+# Python 3.10, CUDA 12.1 (torch 2.4.1+cu121 wheels). Tested with the versions below (RTX 3090).
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.4.1
+torchvision==0.19.1
+# torch-cluster must match torch/CUDA: pip install torch-cluster==1.6.3 -f https://data.pyg.org/whl/torch-2.4.0+cu121.html
+torch-cluster==1.6.3
+numpy==2.2.6
+scipy==1.14.1
+scikit-learn==1.5.2
+pandas==2.2.3
+matplotlib==3.9.2
+opencv-python==4.10.0.84
+pillow==10.2.0
+pyyaml==6.0.2
+omegaconf==2.3.0
+wandb==0.18.0
+
+# score creation (score_clustering)
+pytorch-metric-learning==2.9.0
+
+# dataset creation (footprint projection)
+kornia==0.7.3
+networkx==3.2.1
+# liegroups: if the PyPI version does not install, use https://github.com/utiasSTARS/liegroups
+liegroups==1.1.0

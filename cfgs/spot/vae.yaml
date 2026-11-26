@@ -1,0 +1,41 @@
+# Baseline: VAE (InfoVAE) feature replay.
+# Run:  python main.py --cfg_path cfgs/spot/vae.yaml --increment 8   (and --test --increment 8 to evaluate)
+# Everything not listed here is fixed to the COTRATE default inside main.py.
+
+data:
+  data_path: "/path/to/trav_data/spot"   # dataset root (see data_prep.sh)
+  data_split: "inc0"                           # incremental split, last digit = first increment
+  image_size: 224
+  limit_terrain_images: 10000                  # max images per terrain
+  num_workers: 8
+
+masks:
+  scores: "footprint_scores"        # folder masks_footprint_scores: projected traversability scores (footprint masks)
+  segments: "dinov3_segments"    # folder masks_dinov3_segments: DINOv3 segment masks
+
+decoder:
+  d_model: 64                # dimension of the learned traversability feature space
+
+# Training
+num_epochs: 1
+batch_size: 2
+lr: 0.00001
+seed: 0
+output_dir: output/spot
+dinov3_weights: "checkpoints/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth"
+
+# Anchor (reference terrain) features
+rank:
+  no_indices: 100            # anchor features kept via farthest point sampling
+
+# VAE replay
+vae_replay: 10               # replay every 10th iteration
+replay_budget: 200           # number of generated features
+replay_ema: 100              # generator sampling interval (iterations)
+hat_loss_m: 10000            # weight of the replay loss
+
+wandb:
+  project: "COTRATE_Spot"
+  entity: "your-entity"
+  name: "vae_spot"
+  notes: ""

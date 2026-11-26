@@ -1,0 +1,40 @@
+# Baseline: image replay with random selection (5 stored images).
+# Run:  python main.py --cfg_path cfgs/husky/image_replay.yaml --increment 8   (and --test --increment 8 to evaluate)
+# Everything not listed here is fixed to the COTRATE default inside main.py.
+
+data:
+  data_path: "/path/to/trav_data/husky"   # dataset root (see data_prep.sh)
+  data_split: "inc0"                           # incremental split, last digit = first increment
+  image_size: 224
+  limit_terrain_images: 10000                  # max images per terrain
+  num_workers: 8
+
+masks:
+  scores: "footprint_scores"        # folder masks_footprint_scores: projected traversability scores (footprint masks)
+  segments: "dinov3_segments"    # folder masks_dinov3_segments: DINOv3 segment masks
+
+decoder:
+  d_model: 64                # dimension of the learned traversability feature space
+
+# Training
+num_epochs: 1
+batch_size: 2
+lr: 0.00001
+seed: 0
+output_dir: output/husky
+dinov3_weights: "checkpoints/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth"
+
+# Anchor (reference terrain) features
+rank:
+  no_indices: 100            # anchor features kept via farthest point sampling
+
+# Image replay
+img_replay: 1
+replay_method: "random"
+replay_budget: 5           # number of stored images
+
+wandb:
+  project: "COTRATE_Husky"
+  entity: "your-entity"
+  name: "image_replay_husky"
+  notes: ""
